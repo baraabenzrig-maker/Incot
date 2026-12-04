@@ -1,0 +1,297 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incot OS — نظام التشغيل الموحد للهواتف والحواسيب</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap');
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+      scroll-behavior: smooth;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    body.day-theme {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    body.day-theme .glass {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #0f172a;
+    }
+    body.day-theme .muted-text {
+      color: #475569;
+    }
+    body.oled-theme {
+      background-color: #000000 !important;
+      color: #4ade80 !important;
+    }
+    body.oled-theme .glass {
+      background: #000000 !important;
+      border-color: #166534 !important;
+      color: #4ade80 !important;
+    }
+    body.oled-theme .muted-text {
+      color: #86efac !important;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased transition-colors duration-300">
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 glass">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#overview" class="flex items-center gap-2 font-extrabold text-lg tracking-tight text-cyan-400">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-sm">IN</span>
+        <span>Incot OS</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-5 text-sm font-semibold">
+        <a href="#overview" class="hover:text-cyan-400 transition">نظرة عامة</a>
+        <a href="#simulator" class="hover:text-cyan-400 transition">المحاكاة التفاعلية</a>
+        <a href="#features" class="hover:text-cyan-400 transition">الميزات (24)</a>
+        <a href="#architecture" class="hover:text-cyan-400 transition">المعمارية</a>
+        <a href="#deploy" class="hover:text-cyan-400 transition">النشر على GitHub</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="themeToggleBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition">
+          الوضع الليلي
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-14">
+    <!-- Hero -->
+    <section id="overview" class="rounded-3xl p-6 md:p-10 glass relative overflow-hidden">
+      <div class="max-w-3xl space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+          <span>Linux Kernel 6.x</span>
+          <span>•</span>
+          <span>PC (x86_64) &amp; Mobile (ARM64)</span>
+        </div>
+        <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+          نظام <span class="text-cyan-400">Incot OS</span> الموحد: نواة لينكس بذكاء اصطناعي محلي وتجربة متكاملة
+        </h1>
+        <p class="muted-text text-slate-300 text-base md:text-lg leading-relaxed">
+          معمارية نظام تشغيل مفتوحة المصدر تجمع بين قوة نواة لينكس، دعم تطبيقات أندرويد، وكلاء ذكاء اصطناعي متعاونين يعملون محلياً دون إنترنت، وحماية استباقية فورية للهواتف والحواسيب.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#simulator" class="px-5 py-2.5 rounded-xl font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition">
+            جرّب محاكي النظام
+          </a>
+          <a href="#deploy" class="px-5 py-2.5 rounded-xl font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition">
+            خطوات النشر على GitHub Pages
+          </a>
+        </div>
+        <div class="mt-6 p-5 rounded-2xl bg-slate-900/80 border border-emerald-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-100">تحميل حزمة Incot OS (الإصدار 0.26)</h3>
+            <p class="muted-text text-xs text-slate-400 mt-1">الحزمة الكاملة للنظام (النواة البرمجية + إعدادات PC والهاتف)</p>
+          </div>
+          <a href="./incot.026.zip" download="incot.026.zip" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shrink-0">
+            تحميل incot.026.zip
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Simulator -->
+    <section id="simulator" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-extrabold">محاكي نواة ووكلاء Incot OS</h2>
+          <p class="muted-text text-slate-400 text-sm mt-1">اختبر أوضاع النظام، وكلاء الذكاء الاصطناعي، وصانع التطبيقات الفوري مباشرة.</p>
+        </div>
+        <div class="flex items-center gap-3 glass px-4 py-2 rounded-xl">
+          <label for="batterySlider" class="text-xs font-bold">البطارية: <span id="batteryVal">85</span>%</label>
+          <input id="batterySlider" type="range" min="1" max="100" value="85" class="w-28 accent-cyan-400" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Modes & Kernel Panel -->
+        <div class="glass rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-lg">1. أوضاع النظام والنواة ذاتية التحسين</h3>
+            <span id="modeBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-500/20 text-cyan-300">عمل (Work)</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="modeButtons">
+            <button type="button" data-mode="study" class="mode-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700">دراسة</button>
+            <button type="button" data-mode="work" class="mode-btn px-3 py-2 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 border border-cyan-400">عمل</button>
+            <button type="button" data-mode="game" class="mode-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700">لعب</button>
+            <button type="button" data-mode="emergency" class="mode-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700">طوارئ</button>
+          </div>
+          <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 text-xs space-y-2" id="modeDetails">
+            <div><span class="text-slate-400">حاكِم المعالج (CPU Governor):</span> <strong id="cpuGov" class="text-cyan-300">schedutil</strong></div>
+            <div><span class="text-slate-400">الوكلاء النشطون:</span> <strong id="activeAgents">files, code, security, productivity</strong></div>
+            <div><span class="text-slate-400">سياسة الخلفية:</span> <strong id="bgPolicy">توازن تلقائي حسب التركيز</strong></div>
+            <div><span class="text-slate-400">وضع الواجهة:</span> <strong id="uiModeText">رسومية متكيفة</strong></div>
+          </div>
+
+          <!-- Privacy & Phishing Guard -->
+          <div class="pt-2 border-t border-slate-800 space-y-3">
+            <h4 class="font-bold text-sm">وكيل الحماية الاستباقي والشفافية الأمنية</h4>
+            <div class="flex gap-2">
+              <input id="urlInput" type="text" value="http://paypa1-verify-login.example.com" class="flex-1 px-3 py-2 rounded-xl text-xs bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-cyan-400" dir="ltr" />
+              <button id="checkUrlBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">فحص الرابط</button>
+            </div>
+            <div id="urlResult" class="text-xs rounded-xl p-3 bg-slate-900/70 border border-slate-800">
+              أدخل أي رابط لاختبار الكشف الاستباقي عن التصيد.
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Agents & Prompt-to-App -->
+        <div class="glass rounded-2xl p-6 space-y-5">
+          <h3 class="font-bold text-lg">2. الوكلاء المتعاونون + صانع التطبيقات الفوري</h3>
+          <div class="space-y-2">
+            <label for="agentGoalInput" class="text-xs font-semibold text-slate-300">أمر للنظام أو وصف أداة لبرمجتها فوراً:</label>
+            <div class="flex gap-2">
+              <input id="agentGoalInput" type="text" value="رتب ملفات المشروع وافحص الروابط المشبوهة" class="flex-1 px-3 py-2 rounded-xl text-xs bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-cyan-400" />
+              <button id="runAgentBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition">تنفيذ</button>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" class="preset-goal text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700" data-goal="ابحث عن ملف ميزانية 2026 باللون الأزرق">بحث بالمعنى</button>
+              <button type="button" class="preset-goal text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700" data-goal="اصنع أداة محول عملات سريع">Prompt-to-App</button>
+            </div>
+          </div>
+
+          <div id="agentOutput" class="rounded-xl bg-slate-900/80 border border-slate-800 p-4 text-xs space-y-3 min-h-[170px]">
+            <div class="text-slate-400">اضغط "تنفيذ" لمحاكاة توزيع المهمة بين الوكلاء وتوليد واجهة لحظية مؤقتة.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 24 Features -->
+    <section id="features" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-extrabold">الميزات الـ 24 في Incot OS</h2>
+          <p class="muted-text text-slate-400 text-sm mt-1">ابحث أو صفّ الميزات حسب الطبقة الهندسية.</p>
+        </div>
+        <input id="featureSearch" type="text" placeholder="ابحث عن ميزة (مثل: أندرويد، طوارئ، نواة)..." class="w-full md:w-72 px-4 py-2 rounded-xl text-xs bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-cyan-400" />
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="categoryTabs">
+        <button type="button" data-cat="all" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950">الكل (24)</button>
+        <button type="button" data-cat="ai" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 border border-slate-700">الذكاء الاصطناعي</button>
+        <button type="button" data-cat="kernel" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 border border-slate-700">النواة والموارد</button>
+        <button type="button" data-cat="security" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 border border-slate-700">الأمان والخصوصية</button>
+        <button type="button" data-cat="ecosystem" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 border border-slate-700">التوافق والربط</button>
+      </div>
+
+      <div id="featuresGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Architecture -->
+    <section id="architecture" class="space-y-5">
+      <h2 class="text-2xl md:text-3xl font-extrabold">الطبقات المعمارية الموحدة</h2>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
+        <div class="glass rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-bold text-cyan-400">الطبقة 1</div>
+          <h3 class="font-bold">نواة لينكس ذاتية التحسين</h3>
+          <p class="muted-text text-xs text-slate-300">دعم x86_64 و ARM64، ضبط `sysctl` و `cgroups v2` حسب التركيز، وتحديثات A/B آمنة.</p>
+        </div>
+        <div class="glass rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-bold text-cyan-400">الطبقة 2</div>
+          <h3 class="font-bold">التوافق والتطبيقات</h3>
+          <p class="muted-text text-xs text-slate-300">حاوية Waydroid لتشغيل تطبيقات أندرويد وجوجل بلاي، وحزمة المكتب الأصلية `incot-office`.</p>
+        </div>
+        <div class="glass rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-bold text-cyan-400">الطبقة 3</div>
+          <h3 class="font-bold">شبكة الوكلاء والواجهة اللحظية</h3>
+          <p class="muted-text text-xs text-slate-300">استدلال محلي بدون إنترنت، ترجمة ودبلجة فورية، وواجهة تُبنى وقت الحاجة وتختفي.</p>
+        </div>
+        <div class="glass rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-bold text-cyan-400">الطبقة 4</div>
+          <h3 class="font-bold">الربط المشفر والمجتمع</h3>
+          <p class="muted-text text-xs text-slate-300">ربط WireGuard/QUIC بين الهاتف والحاسوب، وسوق مفتوح لإضافات وأوضاع المجتمع.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GitHub Pages Deploy Guide -->
+    <section id="deploy" class="glass rounded-3xl p-6 md:p-8 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-xl md:text-2xl font-extrabold">نشر هذا الموقع مجاناً على GitHub Pages</h2>
+        <button id="copyDeployBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">نسخ خطوات النشر</button>
+      </div>
+      <ol class="list-decimal list-inside space-y-2 text-sm text-slate-300 muted-text">
+        <li>احفظ هذا الملف باسم <code class="text-cyan-300">index.html</code> وارفعه إلى المجلد الرئيسي داخل مستودع <code class="text-cyan-300">incot</code> على GitHub.</li>
+        <li>افتح تبويب <strong>Settings</strong> في المستودع، ثم اختر <strong>Pages</strong> من القائمة الجانبية.</li>
+        <li>تحت <strong>Build and deployment</strong> اختر المصدر <strong>Deploy from a branch</strong>، وحدد فرع <code class="text-cyan-300">main</code> والمجلد <code class="text-cyan-300">/ (root)</code> ثم اضغط <strong>Save</strong>.</li>
+        <li>خلال دقيقة سيصبح موقع مشروعك متاحاً على الرابط: <code class="text-cyan-300" dir="ltr">https://&lt;username&gt;.github.io/incot/</code></li>
+      </ol>
+      <div id="toastMsg" class="hidden text-xs font-bold text-emerald-400"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-400">
+    Incot OS (`incot`) — مشروع معمارية نظام تشغيل موحد بنواة لينكس
+  </footer>
+
+  <script>
+    const FEATURES = [
+      { id: 1, cat: 'ai', title: 'وكلاء ذكاء اصطناعي متخصصون', desc: 'فريق وكلاء (ملفات، برمجة، أمان، إنتاجية) يتعاونون تلقائياً لتنفيذ المهام المعقدة.' },
+      { id: 2, cat: 'ai', title: 'ذكاء اصطناعي محلي بدون إنترنت', desc: 'نماذج كمّية تعمل مباشرة على الجهاز بسرعة وخصوصية تامة.' },
+      { id: 3, cat: 'ai', title: 'واجهة تتغير وتُبنى لحظياً', desc: 'رسم أزرار ولوحات مخصصة وقت الحاجة وإخفاؤها فور انتهاء المهمة.' },
+      { id: 4, cat: 'ai', title: 'تعلّم الروتين وتنفيذه بصمت', desc: 'مراقبة الخطوات المتكررة يومياً واقتراح أتمتتها بضغطة واحدة.' },
+      { id: 5, cat: 'ai', title: 'البحث بالمعنى والذاكرة البصرية', desc: 'العثور على الملفات بوصف محتواها أو لونها أو وقت فتحها.' },
+      { id: 6, cat: 'security', title: 'وكيل حماية استباقي ضد الاحتيال', desc: 'تحليل الروابط والرسائل على الشاشة لحظياً قبل الوقوع في التصيد.' },
+      { id: 7, cat: 'ecosystem', title: 'حزمة تطبيقات مكتبية أصلية', desc: 'مستندات وجداول وعروض وملاحظات مدمجة ومدعومة بالتلخيص الذكي.' },
+      { id: 8, cat: 'kernel', title: 'أوضاع النظام حسب المجال', desc: 'التبديل الفوري بين الدراسة، العمل، اللعب، ووضع الطوارئ.' },
+      { id: 9, cat: 'ecosystem', title: 'تشغيل تطبيقات أندرويد وجوجل بلاي', desc: 'طبقة Waydroid مدمجة لتشغيل تطبيقات أندرويد بسلاسة.' },
+      { id: 10, cat: 'kernel', title: 'ذاكرة استرجاع للتطبيقات المغلقة', desc: 'حفظ حالة البرامج المغلقة للعودة لنفس الصفحة فوراً.' },
+      { id: 11, cat: 'kernel', title: 'تبديل وتحديث النظام بمرونة (A/B)', desc: 'تبديل نسخ النظام بأمان عبر OSTree دون فقدان ملفاتك.' },
+      { id: 12, cat: 'security', title: 'سجل زمني للتراجع عن تطبيق واحد', desc: 'التراجع عن تغييرات برنامج معين فقط دون المساس بباقي الجهاز.' },
+      { id: 13, cat: 'kernel', title: 'إدارة ذكية للموارد حسب التركيز', desc: 'توجيه طاقة المعالج وكرت الشاشة للنافذة النشطة وتقليل الخلفية.' },
+      { id: 14, cat: 'ecosystem', title: 'ربط تلقائي ومشفر بين أجهزتك', desc: 'مشاركة الملفات والحافظة وقوة المعالجة عبر WireGuard/QUIC.' },
+      { id: 15, cat: 'security', title: 'وضع الشفافية الأمنية الفورية', desc: 'تنبيه مباشر عند وصول أي برنامج للكاميرا أو الميكروفون مع زر تجميد.' },
+      { id: 16, cat: 'ecosystem', title: 'واجهة تتكيف مع الوقت والبطارية', desc: 'تعديل الألوان والخطوط والإضاءة تلقائياً لتقليل إجهاد العين.' },
+      { id: 17, cat: 'kernel', title: 'مساعد ذكي لإصلاح الأعطال تلقائياً', desc: 'اكتشاف أسباب البطء أو تعطل الخدمات وإصلاحها ذاتياً.' },
+      { id: 18, cat: 'security', title: 'مشاركة مساحة عمل مؤقتة', desc: 'بيئة معزولة بضغطة زر لتجربة البرامج المشبوهة وتُحذف عند الإغلاق.' },
+      { id: 19, cat: 'ai', title: 'صانع التطبيقات الفوري (Prompt-to-App)', desc: 'وصف أداة صغيرة ليقوم النظام ببرمجتها وتشغيلها فوراً.' },
+      { id: 20, cat: 'security', title: 'تعدد الشخصيات والهويات المعزولة', desc: 'هويات مستقلة ببصمة متصفح وملفات وشبكة VPN منفصلة.' },
+      { id: 21, cat: 'ai', title: 'ترجمة ودبلجة فورية محلية', desc: 'ترجمة الصوت والفيديو على الشاشة لحظياً دون إضافات خارجية.' },
+      { id: 22, cat: 'kernel', title: 'نواة ذاتية التعديل والتحسين', desc: 'تعديل إعدادات الذاكرة والقرص الصلب تلقائياً لأقصى سرعة.' },
+      { id: 23, cat: 'ecosystem', title: 'سوق إضافات ووكلاء للمجتمع', desc: 'مشاركة وتثبيت الوكلاء وأوضاع النظام المبتكرة بنقرة واحدة.' },
+      { id: 24, cat: 'kernel', title: 'وضع الطوارئ الذكي (< 5%)', desc: 'إغلاق العمليات غير الضرورية وحفظ الأعمال في وضع نصي فائق التوفير.' }
+    ];
+
+    const MODES = {
+      study: { label: 'دراسة (Study)', gov: 'powersave', agents: 'files, productivity', bg: 'تجميد التطبيقات المشتتة', ui: 'رسومية هادئة للتركيز' },
+      work: { label: 'عمل (Work)', gov: 'schedutil', agents: 'files, code, security, productivity', bg: 'توازن تلقائي حسب التركيز', ui: 'رسومية متكيفة' },
+      game: { label: 'لعب (Game)', gov: 'performance', agents: 'security', bg: 'تجميد الخلفية وتوجيه GPU', ui: 'ملء الشاشة بدون إشعارات' },
+      emergency: { label: 'طوارئ (<5%)', gov: 'powersave', agents: 'معطلة لتوفير الطاقة', bg: 'حفظ تلقائي وإغلاق كل شيء غير ضروري', ui: 'وضع نصي فائق التوفير (OLED)' }
+    };
+
+    let currentTheme = 'dark';
+    let currentCat = 'all';
+
+    function renderFeatures() {
+      const q = document.getElementById('featureSearch').value.trim().toLowerCase();
+      const grid = document.getElementById('featuresGrid');
+      const filtered = FEATURES.filter(f => {
+        const matchCat = currentCat === 'all' || f.cat === currentCat;
+        const matchQ = !q || f.title.toLowerCase().includes(q) || f.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full glass rounded-2xl p-6 text-center text-sm text-slate-400">لا توجد ميزات مطابقة لبحثك.</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(f => `
+        <article class="glass rounded-2xl p-5 space-y-2 hover:border-cyan-400/50 transition">
+          <div class="flex items-center justify-between text-[11px] text-cyan-400 font-bold">
+            <span>#${f.id}</span>
+            <span>${f.cat.toUpperCase()}</span>
+          </div>
+          <h3 class="font-bold text-base">${f.title}</h3>
+     
